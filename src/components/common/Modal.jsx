@@ -30,12 +30,12 @@ const Modal = ({
 
   if (!isOpen) return null
 
-  // UPDATED sizeClasses for wider modal forms
+  // UPDATED sizeClasses for modal forms
   const sizeClasses = {
     sm: 'max-w-md',
     md: 'max-w-3xl',
-    lg: 'max-w-4xl', // Increased from max-w-2xl to max-w-3xl (Wider form)
-    xl: 'max-w-7xl', // Increased from max-w-4xl to max-w-5xl (Even Wider)
+    lg: 'max-w-4xl', 
+    xl: 'max-w-7xl', 
     full: 'max-w-full mx-4 p-3 h-[80vh]'
   }
 
@@ -47,9 +47,9 @@ const Modal = ({
         onClick={closeOnOverlayClick ? onClose : null}
       />
       
-      {/* Modal Container */}
+      {/* Container */}
       <div className="flex min-h-full w-full items-center justify-center p-4">
-        {/* Modal Content - uses dynamic sizeClasses */}
+        {/* dynamic sizeClasses */}
         <div className={`relative w-full ${sizeClasses[size]}  transform overflow-hidden rounded-lg bg-white shadow-xl transition-all`}>
           {/* Header */}
           <div className="flex items-center justify-between border-b border-gray-200 px-6 py-4">

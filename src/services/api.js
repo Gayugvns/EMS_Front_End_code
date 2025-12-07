@@ -1,4 +1,3 @@
-// src/services/api.js
 import axios from 'axios'
 import { toast } from 'react-hot-toast'
 
@@ -41,9 +40,8 @@ api.interceptors.response.use(
       toast.success(response.data.message)
     }
 
-    console.log('📦 API FINAL RESPONSE DATA:', response.data)
 
-    // ✅ ALWAYS return JSON body
+    // ALWAYS return JSON body
     return response.data
   },
   (error) => {

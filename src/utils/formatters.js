@@ -1,6 +1,5 @@
 import { format, parseISO, isValid, differenceInYears, differenceInMonths } from 'date-fns'
 
-// Format date with different presets
 export const formatDate = (date, preset = 'default') => {
   if (!date) return 'N/A'
   

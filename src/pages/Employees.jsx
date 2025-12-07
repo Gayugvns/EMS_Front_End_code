@@ -1,4 +1,3 @@
-// src/pages/Employees.jsx
 import React, { useState, useCallback, useEffect, useMemo } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { 
@@ -25,7 +24,7 @@ const Employees = () => {
   const dispatch = useDispatch()
   const { isAdmin } = useAuth()
   
-  // Get state from Redux
+  // state from Redux
   const { items: employees, loading, filters, pagination } = useSelector((state) => state.employees)
   
   // Local state
@@ -63,10 +62,6 @@ const uniqueDepartments = useMemo(() => {
     return () => clearTimeout(timer)
   }, [localSearchTerm, dispatch, filters.search])
 
-  // Handlers
-  const handleSearch = useCallback((e) => {
-    setLocalSearchTerm(e.target.value)
-  }, [])
 
   const handleFilterChange = useCallback((newFilters) => {
     dispatch(setFilters({ 
@@ -108,7 +103,6 @@ const uniqueDepartments = useMemo(() => {
 
   const handleDeleteEmployee = useCallback((id) => {
     // EmployeeTable handles the delete confirmation
-    console.log('Delete employee:', id)
   }, [])
 
   const handleEmployeeDeleted = useCallback((id) => {

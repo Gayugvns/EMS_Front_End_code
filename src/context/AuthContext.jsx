@@ -1,4 +1,3 @@
-// src/contexts/AuthContext.jsx
 import React, { createContext, useReducer, useCallback, useMemo } from 'react'
 import { toast } from 'react-hot-toast'
 import { authService } from '../services/authService'
@@ -45,7 +44,6 @@ const login = useCallback(async (email, password) => {
     dispatch({ type: 'LOGIN_REQUEST' })
     
     const result = await authService.login(email, password)
-    console.log('AuthContext: authService.login result:', result)
     
     dispatch({ 
       type: 'LOGIN_SUCCESS', 
@@ -96,5 +94,4 @@ const value = useMemo(() => ({
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
 
-// Export the context only (optional, for useAuth.js)
 export { AuthContext }

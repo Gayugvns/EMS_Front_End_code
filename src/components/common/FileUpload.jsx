@@ -5,7 +5,7 @@ import Button from './Button'
 const FileUpload = memo(({
   onFileSelect,
   accept = 'image/*',
-  maxSize = 10 * 1024 * 1024, // 5MB
+  maxSize = 10 * 1024 * 1024, 
   className = '',
   buttonText = 'Upload',
   buttonSize = 'md',
@@ -20,7 +20,7 @@ const FileUpload = memo(({
 
     // Check file size
     if (file.size > maxSize) {
-      setError(`File size must be less than ${maxSize / (1024 * 1024)}MB`)
+      setError(`File size must be less than ${maxSize / (2024 * 2024)}MB`)
       return false
     }
 

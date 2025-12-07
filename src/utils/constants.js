@@ -64,6 +64,6 @@ export const PAGE_SIZES = [5, 10, 25, 50, 100]
 
 // File upload constraints
 export const FILE_CONSTRAINTS = {
-  MAX_SIZE: 5 * 1024 * 1024, // 5MB
+  MAX_SIZE: 10 * 1024 * 1024, 
   ACCEPTED_TYPES: ['image/jpeg', 'image/png', 'image/gif', 'image/webp'],
 }

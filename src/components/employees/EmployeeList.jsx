@@ -1,4 +1,3 @@
-// src/pages/EmployeeList.jsx
 import React, { useState, useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { employeeService } from '../services/employeeService'
@@ -43,7 +42,6 @@ const EmployeeList = () => {
   }, [navigate])
 
   const handleEmployeeDeleted = useCallback((deletedEmployeeId) => {
-    // Remove the deleted employee from the list
     setEmployees(prev => prev.filter(emp => emp._id !== deletedEmployeeId))
   }, [])
 

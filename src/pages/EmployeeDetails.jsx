@@ -1,4 +1,3 @@
-// src/pages/EmployeeDetails.jsx
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
@@ -17,8 +16,6 @@ import {
   CheckCircleIcon,
   XCircleIcon,
   ArrowLeftIcon,
-  PencilIcon,
-  TrashIcon
 } from '@heroicons/react/24/outline';
 
 const EmployeeDetails = () => {
@@ -34,6 +31,7 @@ const EmployeeDetails = () => {
 
   useEffect(() => {
     fetchEmployee();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   const fetchEmployee = async () => {
@@ -41,16 +39,13 @@ const EmployeeDetails = () => {
       setLoading(true);
       setError('');
       
-      console.log(`Fetching employee data for ID: ${id}`);
       
       // Always fetch from API, don't use JWT data
       const data = await employeeService.getById(id);
       
       if (data) {
-        console.log('Employee data fetched from API:', data);
         setEmployee(data);
       } else {
-        console.log('No employee data returned from API');
         setError('Employee not found');
       }
     } catch (error) {
@@ -59,7 +54,6 @@ const EmployeeDetails = () => {
       
       // If API fails and it's own profile, fallback to JWT data
       if (isOwnProfile && currentUser) {
-        console.log('API failed, falling back to JWT data');
         setEmployee({
           ...currentUser,
           firstName: currentUser.name?.split(' ')[0] || currentUser.firstName || '',
@@ -78,23 +72,6 @@ const EmployeeDetails = () => {
       setLoading(false);
     }
   };
-
-  // const handleEdit = () => {
-  //   navigate(`/employees/edit/${id}`);
-  // };
-
-  // const handleDelete = async () => {
-  //   if (window.confirm('Are you sure you want to delete this employee?')) {
-  //     try {
-  //       await employeeService.delete(id);
-  //       toast.success('Employee deleted successfully');
-  //       navigate('/employees');
-  //     } catch (error) {
-  //       console.error('Error deleting employee:', error);
-  //       toast.error('Failed to delete employee');
-  //     }
-  //   }
-  // };
 
   const handleBack = () => {
     if (isOwnProfile) {
@@ -166,8 +143,14 @@ const EmployeeDetails = () => {
     );
   }
 
-  // Determine permissions
- 
+  // ✅ Decide which image to show (prefer base64, then URL, then fallback)
+  const profileImageSrc =
+    (employee.profileImage &&
+      typeof employee.profileImage === 'string' &&
+      employee.profileImage.startsWith('data:image'))
+      ? employee.profileImage
+      : employee.profileImageUrl || employee.profileImage || null;
+
   return (
     <div className="p-6">
       {/* Header */}
@@ -185,9 +168,6 @@ const EmployeeDetails = () => {
             {isOwnProfile ? 'My Profile' : 'Employee Details'}
           </h1>
         </div>
-        
-        
-         
       </div>
 
       {/* Employee Details Card */}
@@ -195,12 +175,23 @@ const EmployeeDetails = () => {
         <div className="p-6">
           {/* Profile Header */}
           <div className="flex items-start space-x-6 mb-8">
-            <div className="w-24 h-24 bg-blue-100 rounded-full flex items-center justify-center">
-              <UserCircleIcon className="w-16 h-16 text-blue-600" />
+            {/* Profile image circle */}
+            <div className="w-24 h-24 rounded-full overflow-hidden bg-blue-100 flex items-center justify-center">
+              {profileImageSrc ? (
+                <img
+                  src={profileImageSrc}
+                  alt="Profile"
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <UserCircleIcon className="w-16 h-16 text-blue-600" />
+              )}
             </div>
+
             <div className="flex-1">
               <h2 className="text-2xl font-bold text-gray-900">
-                {employee.firstName || employee.name?.split(' ')[0]} {employee.lastName || employee.name?.split(' ')[1]}
+                {employee.firstName || employee.name?.split(' ')[0]}{' '}
+                {employee.lastName || employee.name?.split(' ')[1]}
                 {isOwnProfile && (
                   <span className="ml-3 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
                     You
@@ -222,23 +213,27 @@ const EmployeeDetails = () => {
                   ) : employee.status === 'inactive' ? (
                     <XCircleIcon className="w-5 h-5 text-red-500" />
                   ) : null}
-                  <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                    employee.status === 'active'
-                      ? 'bg-green-100 text-green-800'
-                      : employee.status === 'inactive'
-                      ? 'bg-red-100 text-red-800'
-                      : 'bg-yellow-100 text-yellow-800'
-                  }`}>
+                  <span
+                    className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                      employee.status === 'active'
+                        ? 'bg-green-100 text-green-800'
+                        : employee.status === 'inactive'
+                        ? 'bg-red-100 text-red-800'
+                        : 'bg-yellow-100 text-yellow-800'
+                    }`}
+                  >
                     {employee.status || 'N/A'}
                   </span>
                 </div>
                 {employee.role && !isOwnProfile && (
                   <div className="flex items-center space-x-2">
-                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                      employee.role === 'admin'
-                        ? 'bg-purple-100 text-purple-800'
-                        : 'bg-blue-100 text-blue-800'
-                    }`}>
+                    <span
+                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                        employee.role === 'admin'
+                          ? 'bg-purple-100 text-purple-800'
+                          : 'bg-blue-100 text-blue-800'
+                      }`}
+                    >
                       {employee.role.charAt(0).toUpperCase() + employee.role.slice(1)}
                     </span>
                   </div>
@@ -375,7 +370,11 @@ const EmployeeDetails = () => {
         <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
           <div className="flex items-center">
             <svg className="w-5 h-5 text-blue-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
-              <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
+              <path
+                fillRule="evenodd"
+                d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                clipRule="evenodd"
+              />
             </svg>
             <p className="text-sm text-blue-700">
               You have read-only access to this employee information. Contact an administrator for any changes.

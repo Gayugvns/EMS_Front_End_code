@@ -1,4 +1,3 @@
-// src/store/slices/tabSlice.js
 import { createSlice } from '@reduxjs/toolkit'
 
 const tabSlice = createSlice({

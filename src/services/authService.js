@@ -1,10 +1,8 @@
-// src/services/authService.js
 import { post } from './api'
 
 export const authService = {
   login: async (email, password) => {
     const response = await post('/auth/login', { email, password })
-    console.log('🔎 authService.login raw response:', response)
 
     if (response.success && response.data?.token && response.data?.user) {
       const { token, user } = response.data
@@ -19,12 +17,11 @@ export const authService = {
       }
     }
 
-    throw new Error(response.error || response.message || 'Invalid response format')
+    // throw new Error(response.error || response.message || 'Invalid response format')
   },
 
   register: async (userData) => {
     const response = await post('/auth/register', userData)
-    console.log('🔎 authService.register raw response:', response)
     
     if (response.success) {
       return {

@@ -1,4 +1,3 @@
-// src/components/common/Table.jsx
 import React, { memo, useState, useMemo, useCallback } from 'react'
 import {
   ChevronUpIcon,
@@ -21,7 +20,7 @@ const Table = memo(({
   renderRow,
   loading = false,
   emptyMessage = 'No data available',
-  errorMessage = 'Failed to load data',
+  // errorMessage = 'Failed to load data',
   
   // Sorting
   sortable = false,
@@ -33,7 +32,7 @@ const Table = memo(({
   itemsPerPage = 10,
   currentPage: externalPage = 1,
   onPageChange,
-  totalItems = 0,
+  // totalItems = 0,
   
   // Search
   searchable = false,
@@ -133,6 +132,7 @@ const Table = memo(({
           } catch (error) {
             return false
           }
+          
         }
         
         if (value == null) return false

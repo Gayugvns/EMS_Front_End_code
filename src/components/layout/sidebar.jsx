@@ -1,4 +1,3 @@
-// src/components/layout/Sidebar.jsx
 import React, { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
@@ -17,15 +16,13 @@ const Sidebar = () => {
   const navigate = useNavigate();
   const [isCollapsed, setIsCollapsed] = useState(false);
 
-  // Helper to safely get user ID
   const getUserId = () => user?.id || user?._id;
 
   const handleLogout = () => {
     logout();
     navigate('/login');
   };
-
-  // Navigation items for admin
+//for admin
   const adminNavItems = [
     {
       name: 'Dashboard',
@@ -38,8 +35,7 @@ const Sidebar = () => {
       icon: UsersIcon,
     },
   ];
-
-  // Navigation items for regular user - Always available when user exists
+//for user
   const userNavItems = [
     
     {

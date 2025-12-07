@@ -1,6 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 
-// Simple debounce hook
 export const useDebounce = (value, delay = 500) => {
   const [debouncedValue, setDebouncedValue] = useState(value)
 
@@ -17,7 +16,6 @@ export const useDebounce = (value, delay = 500) => {
   return debouncedValue
 }
 
-// Debounced callback hook
 export const useDebouncedCallback = (callback, delay = 500) => {
   const timeoutRef = useRef()
   const callbackRef = useRef(callback)

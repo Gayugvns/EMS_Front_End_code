@@ -30,46 +30,37 @@ const Login = () => {
 const onSubmit = useCallback(async (data) => {
   try {
     setLoginError('')
-    console.log('=== LOGIN PROCESS START ===')
-    console.log('📝 Email:', data.email)
     
     // Clear old data first
     localStorage.removeItem('token')
     localStorage.removeItem('user')
     
     // Call login function
-    console.log('🔄 Calling login()...')
     const result = await login(data.email, data.password)
-    console.log('✅ login() returned:', result)
     
     if (result.success && result.user) {
-      console.log('🎉 Login successful!')
-      console.log('👤 User data:', result.user)
-      console.log('🔑 Token:', result.token ? 'Present' : 'Missing')
-      console.log('🏆 Role:', result.user.role)
+ 
       
       // Verify localStorage
       const storedToken = localStorage.getItem('token')
       const storedUser = localStorage.getItem('user')
-      console.log('📦 localStorage verification:')
+      console.log('localStorage verification:')
       console.log('  Token stored:', storedToken ? 'Yes' : 'No')
       console.log('  User stored:', storedUser ? JSON.parse(storedUser) : 'No')
       
       // Navigate based on role
       if (result.user.role === 'admin') {
-        console.log('🚀 ADMIN: Navigating to /dashboard')
         navigate('/dashboard', { replace: true })
       } else {
-        console.log('🚀 USER: Navigating to /employees')
         navigate('/employees', { replace: true })
       }
     } else {
-      console.error('❌ Login failed:', result.error || result.message)
+      console.error('Login failed:', result.error || result.message)
       setLoginError(result.error || result.message || 'Login failed')
     }
   } catch (error) {
-    console.error('🔥 Login error caught:', error)
-    setLoginError(error.message || 'An error occurred')
+    console.error('Login error caught:', error)
+    // setLoginError(error.message || 'An error occurred')
   }
 }, [login, navigate])   
 
@@ -79,7 +70,7 @@ const onSubmit = useCallback(async (data) => {
         <div className="p-8">
           {/* Logo */}
           <div className="flex justify-center mb-8">
-            <div className="w-16 h-16 bg-linear-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center shadow-lg">
+            <div className="w-16 h-16 bg-linear-to-br from-blue-900 to-blue-600 rounded-2xl flex items-center justify-center shadow-lg">
               <span className="text-white text-2xl font-bold">EMS</span>
             </div>
           </div>
@@ -91,13 +82,13 @@ const onSubmit = useCallback(async (data) => {
           </div>
 
           {/* Error Message */}
-          {loginError && (
+          {/* {loginError && (
             <div className="mb-6 p-3 bg-red-50 border border-red-200 rounded-lg">
               <p className="text-sm text-red-600 text-center">
                 {loginError}
               </p>
             </div>
-          )}
+          )} */}
 
           {/* Login Form */}
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
@@ -134,7 +125,7 @@ const onSubmit = useCallback(async (data) => {
               <Link
                 to="/register"
                 className="text-sm font-medium text-blue-600 hover:text-blue-500"
-              >New Registration
+              >Signup
               </Link>
             </div>
 

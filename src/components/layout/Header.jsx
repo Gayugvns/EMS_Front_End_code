@@ -6,7 +6,6 @@ import { Link } from 'react-router-dom';
 const Header = memo(() => {
   const { user, logout } = useAuth();
 
-  // Get user ID from user object or fallback
   const userId = user?.id || user?._id || '';
 
   return (

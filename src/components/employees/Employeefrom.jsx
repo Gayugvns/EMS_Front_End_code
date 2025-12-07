@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
 import { useDispatch } from 'react-redux'
-import { useNavigate } from 'react-router-dom' // Add this import
+import { useNavigate } from 'react-router-dom' 
 import { createEmployee, updateEmployee } from '../../store/slices/employeeSlice'
 import Input from '../common/Input'
 import Button from '../common/Button'
@@ -240,7 +240,7 @@ const onSubmit = useCallback(
             ) : (
               <div className="w-full h-full bg-blue-100 flex items-center justify-center">
                 <span className="text-blue-600 text-4xl font-bold">
-                  {employee?.firstName?.charAt(0) || 'E'}
+                  {/* {employee?.firstName?.charAt(0) || 'E'} */}
                 </span>
               </div>
             )}

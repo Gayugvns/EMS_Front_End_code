@@ -49,16 +49,13 @@ const Register = () => {
       setIsLoading(true)
       setError('')
 
-      // Prepare payload - remove confirmPassword and ensure role is lowercase
       const {  ...userData } = formData
       userData.role = userData.role.toLowerCase()
 
-      console.log('📤 Sending registration data:', userData)
 
       // Call authService.register
       const result = await authService.register(userData)
 
-      console.log('✅ Registration successful:', result)
 
       if (result.success) {
         // Reset form
@@ -70,12 +67,11 @@ const Register = () => {
           state: {
             message: result.message || 'Registration successful! Please login with your credentials.',
             type: 'success',
-            email: userData.email // Pass email for auto-fill if needed
+            email: userData.email 
           }
         })
       }
     } catch (err) {
-      console.error('❌ Registration error:', err)
       setError(err.message || 'Registration failed. Please try again.')
     } finally {
       setIsLoading(false)
